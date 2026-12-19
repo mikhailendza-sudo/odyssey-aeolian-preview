@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Герои vs Сирены · полный макет</title>
+<style>
+@font-face{font-family:'Rubik';src:url('fonts/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;}
+@font-face{font-family:'Jost';src:url('fonts/Jost-VariableFont_wght.ttf') format('truetype');font-weight:100 900;}
+:root{--navy:#17384D;--yellow:#FFD23F;--sand:#F5EFE4;--muted:#5E7483;--line:#d8d0c2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jost',sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block}
+.wrap{width:1200px;margin:0 auto;position:relative}
+section{position:relative}
+.eyebrow{font-weight:500;font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--yellow);display:block}
+.center .eyebrow{justify-content:center}
+h2{font-family:'Rubik';font-weight:900;text-transform:uppercase;font-size:76px;line-height:.94;letter-spacing:.5px;color:var(--navy);margin-top:22px}
+.lead{font-size:22px;line-height:1.6;font-weight:400;color:var(--navy)}
+.lead p+p{margin-top:16px}
+.ph{background:#FFF1B0;box-shadow:inset 0 0 0 1px #E2BF2C;border-radius:3px;padding:0 5px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 34px;border-radius:40px;font-family:'Jost';font-weight:500;font-size:15px;letter-spacing:2.4px;text-transform:uppercase;text-decoration:none}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.o{box-shadow:inset 0 0 0 1.5px currentColor;color:#fff}
+.btn.on{box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy)}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.tag{position:absolute;right:16px;top:16px;z-index:30;font:500 11px/1 'Jost';letter-spacing:1.5px;text-transform:uppercase;background:rgba(23,56,77,.82);color:#fff;padding:7px 10px;border-radius:4px}
+.wire .tag{background:#333}
+body:not(.wire) .tag{display:none}
+/* HERO */
+.hero{height:810px;overflow:hidden;background:#0a3a5c}
+.hero iframe{width:1920px;height:1080px;border:0;transform:scale(.75);transform-origin:0 0}
+.hero .mob{display:none}
+/* 2 IDEA */
+.idea{padding:170px 0 150px;text-align:center}
+.idea .lead{max-width:760px;margin:40px auto 0}
+.idea h2{font-size:84px}
+.down{margin:56px auto 0;width:1px;height:90px;background:linear-gradient(var(--navy),rgba(23,56,77,0))}
+/* 3 WHY */
+.why{padding:40px 0 170px}
+.why .head{text-align:center;margin-bottom:64px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card .im{aspect-ratio:700/470;overflow:hidden;border-radius:6px}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card h3{font:600 26px/1.2 'Jost';margin:26px 0 10px}
+.card p{font-size:18px;line-height:1.55;color:var(--muted)}
+/* 4 ROUTE */
+.route{background:var(--sand);padding:160px 0 120px}
+.route .head{text-align:center;max-width:1100px;margin:0 auto 110px}
+.route .head .lead{max-width:820px;margin:28px auto 0}
+.stops{position:relative}
+.stop{display:grid;grid-template-columns:520px 160px 520px;align-items:center;margin-bottom:120px;position:relative;z-index:2}
+.stop .ph-img{grid-column:1;aspect-ratio:4/5;overflow:hidden;border-radius:6px}
+.stop .ph-img img{width:100%;height:100%;object-fit:cover}
+.stop .txt{grid-column:3}
+.stop.r .ph-img{grid-column:3;grid-row:1}
+.stop.r .txt{grid-column:1;grid-row:1;text-align:right}
+.stop.r .chip{margin-left:auto}
+.chip{display:inline-flex;gap:10px;align-items:center;font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;color:var(--navy);background:#fff;border-radius:30px;padding:10px 16px}
+.chip b{font-weight:500;color:var(--muted)}
+.chip.fix{background:var(--navy);color:#fff}.chip.fix b{color:var(--yellow)}
+.stop h3{font-family:'Rubik';font-weight:800;font-size:44px;line-height:1.02;margin:22px 0 18px}
+.stop p{font-size:19px;line-height:1.6;color:#3f5a6b;max-width:440px}
+.stop.r p{margin-left:auto}
+.weather{text-align:center;margin:-40px 0 80px;position:relative;z-index:6}
+.weather span{display:inline-block;background:var(--sand);padding:8px 18px;font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.final-stop{position:relative;z-index:2;text-align:center}
+.final-stop .ph-img{width:100%;height:620px;border-radius:6px;overflow:hidden}
+.final-stop .ph-img img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.final-stop .txt{max-width:720px;margin:50px auto 0}
+.final-stop h3{font-family:'Rubik';font-weight:900;font-size:64px;line-height:1;text-transform:uppercase;margin:22px 0 20px}
+.final-stop p{font-size:20px;line-height:1.6;color:#3f5a6b}
+svg.thread{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+/* route v2: days + mini photos + Aeolus note */
+.minis{display:flex;gap:12px;margin-top:26px}
+.stop.r .txt .minis{justify-content:flex-end}
+.minis figure{width:150px;height:112px;border-radius:8px;overflow:hidden;flex:0 0 auto;position:relative}
+.minis img{width:100%;height:100%;object-fit:cover}
+.miss{background:#EBE3D4;box-shadow:inset 0 0 0 1.5px #CFC3AD;display:flex;align-items:center;justify-content:center;text-align:center}
+.minis .miss{box-shadow:inset 0 0 0 1.5px #CFC3AD}
+.miss span{font:500 12px/1.35 'Jost';letter-spacing:1.6px;text-transform:uppercase;color:#8a7f6c;padding:6px}
+.stop .ph-img.miss{width:100%;align-self:stretch}.ph-img.miss span{font-size:15px;letter-spacing:2.4px}
+.aeolus{position:relative;z-index:6;display:flex;justify-content:center;margin-top:10px}
+.aeolus-in{background:#fff;border-radius:10px;padding:30px 48px 34px;max-width:720px;text-align:center}
+.aeolus-in p{font-size:20px;line-height:1.6;color:var(--navy);margin-top:18px}
+/* 4b MUSIC · вариант 1 (утвержден 18.12.2026) */
+.music{background:var(--sand);padding:130px 0 130px;color:var(--navy)}
+.music .head{text-align:center}
+.music .eyebrow{display:inline-flex}
+.music .story h3{font-family:'Rubik';font-weight:800;font-size:28px;line-height:1.1;text-transform:uppercase;letter-spacing:.3px}
+.music .story p{font-size:19px;line-height:1.6;color:#3f5a6b;margin-top:14px}
+.music .pill{position:absolute;display:inline-flex;align-items:center;font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.92);background:rgba(12,24,34,.30);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:30px;padding:10px 16px;white-space:nowrap}
+.music .dip{position:relative;width:1300px;height:740px;margin:64px auto 0;overflow:hidden;clip-path:url(#sq-dip-d)}
+.music .dip .half{position:absolute;top:0;width:650px;height:740px;overflow:hidden}
+.music .dip .l{left:0}.music .dip .r{left:650px}
+.music .dip picture{display:block;width:100%;height:100%}
+.music .dip img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.music .dip:after{content:"";position:absolute;left:649px;top:0;width:2px;height:100%;background:rgba(245,239,228,.9)}
+.music .dip .shade{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(rgba(10,20,30,0),rgba(10,20,30,.42))}
+.music .pill{bottom:32px}
+.music .pill.ml{left:32px}.music .pill.mr{right:32px}
+.music .stories{display:grid;grid-template-columns:1fr 1fr;gap:80px;width:1100px;margin:64px auto 0}
+.music .stories .story{padding-top:26px;border-top:2px solid var(--yellow)}
+/* 5 CTA */
+.cta{height:640px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.cta .bg{position:absolute;inset:0}.cta .bg img{width:100%;height:100%;object-fit:cover}
+.cta .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,32,50,.55),rgba(10,32,50,.35) 50%,rgba(10,32,50,.6))}
+.cta .in{position:relative;z-index:2;max-width:760px}
+.cta h2{color:var(--yellow);font-size:84px}
+.cta .lead{color:#fff;margin:24px 0 40px}
+.cta .btns{justify-content:center}
+.cta .eyebrow{color:#fff;justify-content:center}
+/* 6 LIFE */
+.life{display:grid;grid-template-columns:1fr 1fr;min-height:820px}
+.life .im{overflow:hidden}.life .im img{width:100%;height:100%;object-fit:cover}
+.life .txt{padding:150px 120px 120px 100px}
+.life .lead{margin-top:30px}
+.facts{margin-top:40px;border-top:1px solid var(--line)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line);font-size:19px;display:flex;gap:18px}
+.facts div:before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--yellow)}
+/* 7 HOSTS */
+.hosts{padding:170px 0 150px}
+.hosts .head{text-align:center;margin-bottom:70px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:960px;margin:0 auto}
+.person .im{aspect-ratio:1;background:#e7e1d6;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#8a7f6c}
+.person h3{font:600 28px/1.2 'Jost';margin:28px 0 10px}
+.person p{font-size:18px;line-height:1.6;color:var(--muted)}
+/* 8 GALLERY */
+.gallery{padding:0 0 170px}
+.gallery .head{text-align:center;margin-bottom:60px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:420px;gap:12px;padding:0 12px}
+.gal div{overflow:hidden}.gal img{width:100%;height:100%;object-fit:cover}
+/* 9 PRICE */
+.price{background:var(--sand);padding:160px 0}
+.price .head{text-align:center;margin-bottom:70px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:60px;width:1000px;margin:0 auto}
+.pl .row{border-top:2px solid var(--navy);padding-top:24px}
+.pl .row h3{font:500 22px/1.3 'Jost'}
+.pl .row .p{font-family:'Rubik';font-weight:900;font-size:60px;margin:16px 0 10px}
+.pl .row small{font-size:16px;color:var(--muted)}
+.deposit{text-align:center;margin:44px 0 80px;font-size:20px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:60px;width:1000px;margin:0 auto;background:#fff;border-radius:8px;padding:56px 64px}
+.incl h4{font:600 20px/1 'Jost';letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.incl li{list-style:none;font-size:18px;line-height:1.5;padding:12px 0;border-bottom:1px solid #eee;display:flex;gap:14px}
+.incl li:before{content:"✓";color:#2a8a5a;font-weight:600}
+.incl .no li:before{content:"–";color:#b04a3a}
+/* 10 FAQ */
+.faq{padding:170px 0}
+.faq .grid{display:grid;grid-template-columns:380px 1fr;gap:80px}
+.qa{border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line);padding:28px 0}
+.q h3{font:500 22px/1.3 'Jost';display:flex;justify-content:space-between;align-items:center}
+.q h3:after{content:"";width:12px;height:12px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg) translate(-3px,-3px);flex:0 0 auto;margin-left:20px}
+.q.open h3:after{transform:rotate(-135deg)}
+.q p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:14px;max-width:620px}
+/* 11 FINAL */
+.final{height:860px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.final .bg{position:absolute;inset:0}.final .bg img{width:100%;height:100%;object-fit:cover}
+.final .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,24,38,.25),rgba(8,24,38,.45))}
+.final .in{position:relative;z-index:2}
+.final h2{color:var(--yellow);font-size:96px}
+.timer{display:flex;gap:56px;justify-content:center;margin:44px 0 26px}
+.timer div{font:300 92px/1 'Jost'}
+.timer small{display:block;font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;margin-top:12px;opacity:.85}
+.final .date{font:500 18px/1.4 'Jost';letter-spacing:4px;text-transform:uppercase;margin-bottom:44px}
+.final .btns{justify-content:center}
+/* 12 FOOTER */
+footer{background:var(--navy);color:#fff;padding:56px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between}
+footer img{width:190px}
+footer .c{font-size:15px;opacity:.75;text-align:center;line-height:1.6}
+.soc{display:flex;gap:14px}.soc span{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px}
+.sticky{display:none}
+/* ===== MOBILE ===== */
+@media (max-width:600px){
+ .wrap{width:auto;margin:0 24px}
+ h2{font-size:40px;margin-top:16px}
+ .eyebrow{font-size:12px;letter-spacing:3px}
+ .lead{font-size:17px;line-height:1.6}
+ .tag{right:8px;top:8px;font-size:9px;padding:5px 7px}
+ .hero{height:844px}.hero .desk{display:none}.hero .mob{display:block;width:390px;height:844px;transform:none}
+ .idea{padding:96px 0 80px}.idea h2{font-size:44px}.idea .lead{margin-top:28px}.down{height:60px;margin-top:40px}
+ .why{padding:10px 0 100px}.why .head{margin-bottom:40px}.cards{grid-template-columns:1fr;gap:44px}
+ .card h3{font-size:22px;margin:18px 0 8px}.card p{font-size:16px}
+ .route{padding:96px 0 70px}.route .head{margin-bottom:60px;text-align:left}.route .head .eyebrow{justify-content:flex-start}
+ .stop,.stop.r{display:block;margin:0 0 72px 36px}
+ .stop .txt,.stop.r .txt{text-align:left}.stop.r .chip{margin-left:0}.stop.r p{margin-left:0}
+ .stop .ph-img{aspect-ratio:4/3;margin-top:20px}
+ .stop h3{font-size:28px;margin:16px 0 10px}.stop p{font-size:16px}
+ .chip{font-size:11px;letter-spacing:2px;padding:8px 12px}
+ .stop .txt{display:contents}
+ .stop h3,.stop p,.stop .chip{text-align:left !important;align-self:stretch}
+ .stop .chip{align-self:flex-start}
+ .stop .ph-img{order:4}
+ .stop{display:flex !important;flex-direction:column}
+ .stop .chip{order:1;align-self:flex-start}.stop h3{order:2}.stop p{order:3}
+ .weather{margin:-30px 0 50px 36px;text-align:left}.weather span{padding:6px 0;font-size:11px}
+ .final-stop{margin-left:36px;text-align:left}.final-stop .ph-img{height:420px}.final-stop .txt{margin-top:24px}
+ .final-stop h3{font-size:38px}.final-stop p{font-size:16px}
+.minis{gap:8px;margin-top:14px;order:5}
+ .minis figure{width:calc((100% - 16px)/3);height:auto;aspect-ratio:4/3;border-radius:6px}
+ .miss span{font-size:9px;letter-spacing:1px}
+ .ph-img.miss span{font-size:12px}
+ .aeolus{margin:10px 0 0 36px;justify-content:flex-start}
+ .aeolus-in{padding:22px 22px 26px;text-align:left}
+ .aeolus-in p{font-size:16px}
+ .cta{height:620px}.cta h2{font-size:46px}.cta .in{padding:0 24px}
+ .btns{flex-direction:column;gap:12px}.btn{height:56px;width:100%}
+ .life{display:flex;flex-direction:column;min-height:0}.life .im{height:420px}.life .txt{padding:64px 24px 90px}
+ .facts div{font-size:16px}
+ .hosts{padding:96px 0 90px}.hosts .head{margin-bottom:40px}.people{width:auto;margin:0 24px;grid-template-columns:1fr;gap:44px}
+ .person h3{font-size:22px;margin:18px 0 6px}.person p{font-size:16px}
+ .gallery{padding:0 0 100px}.gallery .head{margin-bottom:36px}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:220px;gap:6px;padding:0 6px}
+ .price{padding:96px 0}.price .head{margin-bottom:40px}.pl,.incl{width:auto;margin:0 24px;grid-template-columns:1fr;gap:36px}
+ .pl .row .p{font-size:44px}.deposit{margin:30px 24px 50px;font-size:17px}
+ .incl{padding:36px 24px}.incl li{font-size:16px}
+ .faq{padding:96px 0}.faq .grid{grid-template-columns:1fr;gap:36px}.q h3{font-size:18px}.q{padding:20px 0}.q p{font-size:16px}
+ .final{height:780px}.final h2{font-size:52px}.final .in{padding:0 24px;width:100%}
+ .timer{gap:18px;margin:30px 0 18px}.timer div{font-size:50px}.timer small{font-size:10px;letter-spacing:2px}
+ .final .date{font-size:13px;letter-spacing:2.5px;margin-bottom:32px}
+ .hero .wl{font-size:58px}.hero .wl small{font-size:12px;letter-spacing:2px;padding:0 20px}
+ footer{padding:44px 0 120px}footer .wrap{flex-direction:column;gap:26px}footer img{width:170px}
+
+ /* 4b MUSIC mobile */
+ .music{padding:88px 0 90px}
+ .music .head{text-align:left}
+ .music .eyebrow{font-size:12px;letter-spacing:3px}
+ .music h2{font-size:35px;margin-top:16px;line-height:.98}
+ .music h2 br{display:none}
+ .music .story h3{font-size:22px}
+ .music .story p{font-size:16px;margin-top:10px}
+ .music .pill{font-size:10px;letter-spacing:2px;padding:8px 11px}
+ .music .dip{width:358px;height:600px;margin:40px auto 0;clip-path:url(#sq-dip-m)}
+ .music .dip .half{width:358px;height:300px}
+ .music .dip .l{top:0}.music .dip .r{left:0;top:300px}
+ .music .dip:after{left:0;top:299px;width:100%;height:2px}
+ .music .dip .shade{display:none}
+ .music .pill{bottom:16px}
+ .music .pill.ml{left:16px;top:258px;bottom:auto}
+ .music .pill.mr{right:16px;bottom:16px}
+ .music .stories{grid-template-columns:1fr;gap:36px;width:auto;margin:40px 8px 0}
+ .music .stories .story{padding-top:18px}
+}
+/* ===== WIREFRAME MODE ===== */
+.wire *{font-family:'Jost',sans-serif !important}
+.wire h2,.wire .stop h3,.wire .final-stop h3,.wire .pl .row .p{font-family:'Rubik' !important}
+.wire img,.wire iframe{visibility:hidden}
+.wire .ph-img,.wire .im,.wire .gal div,.wire .bg,.wire .hero{background:#cfcfcf !important}
+.wire .bg:after{display:none}
+.wire .cta,.wire .final,.wire .cta h2,.wire .final h2,.wire .cta .lead,.wire .cta .eyebrow{color:#333 !important}
+.wire h2,.wire h3,.wire .lead,.wire p{color:#333 !important}
+.wire .route,.wire .price{background:#f0f0f0}
+.wire .btn.y{background:#999;color:#fff}.wire .btn.o{color:#333}
+.wire .chip.fix{background:#555}.wire .chip{background:#fff}
+.wire .ph{background:#eee;box-shadow:inset 0 0 0 1px #aaa}
+.wire footer{background:#555}
+.wire .hero .wl{display:flex}
+.hero .wl{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;font:900 90px/0.95 'Rubik';color:#555;text-align:center}
+.hero .wl small{font:500 18px/1.4 'Jost';letter-spacing:3px;margin-top:24px}
+.wire .person .im{background:#cfcfcf;color:#666}
+.wire .sticky .btn{background:#999 !important;color:#fff !important}
+.wire .incl li:before{color:#555}
+
+/* ===== Day 4 Stromboli: B1 final (approved 17.12) ===== */
+.strom-r{position:relative;width:1300px;margin:0 auto 120px;height:760px;border-radius:24px;overflow:hidden;background:#05080c;color:#fff;z-index:2}
+.strom-r .bg{position:absolute;inset:0}
+.strom-r .bg img{width:100%;height:100%;object-fit:cover;object-position:55% center}
+.strom-r h3{font-family:'Rubik';font-weight:900;text-transform:uppercase;color:var(--yellow);line-height:.98}
+.strom-r .chip{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.strom-r .chip b{color:var(--yellow)}
+.strom-r p{color:#fff}
+/* B1 */
+.b1{margin-top:110px}
+.b1 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,6,10,.94) 0%,rgba(3,6,10,.86) 40%,rgba(3,6,10,.35) 66%,rgba(3,6,10,.05) 100%)}
+.b1 .in{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;width:760px;text-align:center;z-index:3}
+.b1 h3{font-size:84px;margin:24px 0 22px}
+.b1 p{font-size:21px;line-height:1.6;max-width:620px;margin:0 auto}
+/* B1 v2: text on the black lower-left slope */
+.b1v2 .bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(3,6,10,.62) 0%,rgba(3,6,10,.38) 45%,rgba(3,6,10,0) 75%)}
+.b1v2 .in{left:60px;transform:none;bottom:56px;width:520px;text-align:left}
+.b1v2 h3{font-size:72px;margin:22px 0 24px;line-height:.96}
+.b1v2 p{font-size:20px;line-height:1.55;max-width:500px;margin:0;text-align:left}
+
+.b1v2 .in{left:56px;width:470px}
+.b1v2 h3{font-size:60px;margin:20px 0 22px}
+.b1v2 p{font-size:19px;line-height:1.5;max-width:440px}
+.b1v2 h3{font-size:66px}
+
+@media (max-width:600px){
+ .strom-r{width:auto;margin:88px 16px 88px 16px;height:880px;border-radius:20px}
+ .b1v2 .bg img{object-position:12% center}
+ .b1v2 .chip{white-space:nowrap}
+ .b1v2 .bg:after{background:linear-gradient(0deg,rgba(3,6,10,.88) 0%,rgba(3,6,10,.7) 34%,rgba(3,6,10,.25) 52%,rgba(3,6,10,0) 66%)}
+ .b1v2 .in{left:24px;right:24px;bottom:28px;width:auto}
+ .b1v2 h3{font-size:36px;margin:14px 0 14px}
+ .b1v2 p{font-size:16px;line-height:1.5;max-width:none}
+}
+
+/* Apple-style continuous corners (squircle, 60% smoothing): v3 tight 12px desktop / 10px mobile */
+.b1v2{border-radius:0;clip-path:url(#sq-desk)}
+.b1v2 .idot{position:absolute;border-radius:50%;background:rgba(245,239,228,.42);border:2px solid rgba(245,239,228,.55);box-sizing:border-box;z-index:4}
+/* v3: airy glass pill */
+.b1v2 .chip{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.92)}
+@media (max-width:600px){.b1v2{clip-path:url(#sq-mob)}}
+.cta h2 .mbr{display:none}
+@media (max-width:600px){.cta h2 .mbr{display:block}}
+
+/* 6b FLEET · утвержден 18.12.2026 */
+.fleet{background:#fff;padding:150px 0 150px}
+.fleet .head{text-align:center}
+.fleet .eyebrow{display:inline-flex}
+.fleet .intro{font-size:22px;line-height:1.6;max-width:760px;margin:28px auto 0}
+.fleet .intro b{font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(2,638px);gap:24px;width:1300px;margin:64px auto 0}
+.fcard{background:var(--sand);overflow:hidden}
+.fcard .im{position:relative;height:380px;overflow:hidden;background:#dfe7ea}
+.fcard .im img{width:100%;height:100%;object-fit:cover}
+.fcard .cnt{position:absolute;left:24px;top:24px;display:inline-flex;align-items:center;font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;color:var(--navy);background:var(--yellow);border-radius:30px;padding:10px 16px}
+.fcard .body{padding:30px 36px 34px}
+.fcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.fcard h3{font-family:'Rubik';font-weight:800;font-size:32px;line-height:1.05;text-transform:uppercase;letter-spacing:.3px}
+.fcard .type{font:500 13px/1 'Jost';letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.boats{margin-top:22px;border-top:2px solid var(--yellow)}
+.boats div{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:19px}
+.boats div:last-child{border-bottom:0;padding-bottom:0}
+.boats .nm{font-weight:500}
+.boats .yr,.boats .st{color:#3f5a6b;white-space:nowrap}
+.boats .st{min-width:92px;text-align:right}
+.fnote{width:1300px;margin:26px auto 0;font-size:15px;color:var(--muted);text-align:center}
+
+/* 9 PRICE v2 · утвержден 18.12.2026, цена € 1 550 */
+.price2{background:var(--sand);padding:150px 0 150px}
+.price2 .head{text-align:center;margin-bottom:0}
+.price2 .eyebrow{display:inline-flex}
+.pband{width:1100px;margin:54px auto 0;background:#fff;padding:52px 60px 50px;text-align:center}
+.pband .lbl{font:500 14px/1 'Jost';letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+.pband .big{font-family:'Rubik';font-weight:900;font-size:112px;line-height:1;margin-top:0;letter-spacing:-1px;color:var(--navy);white-space:nowrap}
+.pband .big .ph{padding:0 14px}
+.pband .sub{font-size:21px;line-height:1.5;margin-top:18px;color:#3f5a6b}
+.pband .book{display:inline-flex;margin-top:26px;font-size:18px;padding:10px 20px;border-radius:30px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:1100px;margin:24px auto 0}
+.col{background:#fff;padding:46px 52px 40px}
+.col h3{font-family:'Rubik';font-weight:800;font-size:28px;line-height:1.1;text-transform:uppercase;letter-spacing:.3px;padding-bottom:22px;border-bottom:2px solid var(--yellow)}
+.col ul{margin-top:8px}
+.col li{list-style:none;font-size:19px;line-height:1.45;padding:15px 0;border-bottom:1px solid #eee;display:flex;gap:16px;align-items:flex-start}
+.col li:last-child{border-bottom:0}
+.col li:before{content:"";flex:0 0 22px;height:22px;margin-top:2px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><path d='M6 11.5l3.2 3.2L16 7.8' fill='none' stroke='%2317384D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/22px no-repeat}
+.col.no li:before{background:#EFEAE0 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><path d='M7 11h8' fill='none' stroke='%235E7483' stroke-width='2.2' stroke-linecap='round'/></svg>") center/22px no-repeat}
+.terms{width:1100px;margin:24px auto 0;display:flex;gap:18px;align-items:flex-start;font-size:17px;line-height:1.55;color:#3f5a6b;padding:0 8px}
+.terms:before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--yellow)}
+
+ @media (max-width:600px){
+ .fleet{padding:88px 16px 90px}
+ .fleet .head{text-align:left}
+ .fleet .intro{font-size:18px;margin-top:20px}
+ .fgrid{grid-template-columns:1fr;gap:18px;width:358px;margin:36px auto 0}
+ .fcard .im{height:230px}
+ .fcard .cnt{left:16px;top:16px;font-size:11px;letter-spacing:2px;padding:8px 12px}
+ .fcard .body{padding:22px 22px 24px}
+ .fcard h3{font-size:25px}
+ .fcard .type{font-size:11px;letter-spacing:2px}
+ .boats{margin-top:16px}
+ .boats div{gap:14px;font-size:17px;padding:11px 0}
+ .boats .st{min-width:74px}
+ .fnote{width:auto;margin:20px 4px 0;font-size:13px;text-align:left}
+
+ .price2{padding:88px 16px 90px}
+ .pband{width:358px;margin:36px auto 0;padding:36px 20px 34px}
+ .pband .lbl{font-size:12px;letter-spacing:3px}
+ .pband .big{font-size:72px;margin-top:14px}
+ .pband .sub{font-size:17px;margin-top:14px}
+ .pband .big{white-space:nowrap}
+ .fcard .top{flex-direction:column;align-items:flex-start;gap:8px}
+ .terms{display:block}
+ .terms:before{display:inline-block;margin-right:10px;vertical-align:middle}
+ .pband .book{font-size:16px;margin-top:20px;padding:9px 16px}
+ .cols{grid-template-columns:1fr;gap:16px;width:358px;margin:16px auto 0}
+ .col{padding:30px 24px 22px}
+ .col h3{font-size:23px;padding-bottom:16px}
+ .col li{font-size:17px;padding:13px 0;gap:13px}
+ .terms{width:358px;margin:20px auto 0;font-size:15px;padding:0 4px}
+}
+
+/* 7 HOSTS v2 · Олег Игошев и его команда шкиперов (18.12.2026) */
+.hosts2{padding:150px 0 150px;background:#fff}
+.hcard{width:1200px;margin:0 auto;display:grid;grid-template-columns:480px minmax(0,1fr);background:var(--sand);overflow:hidden}
+.hphoto{background:#e7e1d6;display:flex;align-items:center;justify-content:center;text-align:center;font:500 15px/1.5 'Jost';letter-spacing:2.4px;text-transform:uppercase;color:#8a7f6c;min-height:560px}
+.htext{padding:80px 84px 80px 76px;display:flex;flex-direction:column;justify-content:center}
+.htext .eyebrow{display:inline-flex}
+.htext h2{font-size:60px;line-height:.98;margin-top:22px}
+.htext p{font-size:21px;line-height:1.6;color:#3f5a6b;margin-top:30px;max-width:560px}
+@media (max-width:600px){
+ .hosts2{padding:88px 16px 90px}
+ .hcard{width:358px;grid-template-columns:minmax(0,1fr)}
+ .hphoto{min-height:0;height:380px;font-size:12px;letter-spacing:2px}
+ .htext{padding:32px 24px 36px}
+.htext h2{font-size:33px;margin-top:16px}
+ .htext p{font-size:17px;margin-top:20px}
+}
+
+/* 6 LIFE · «Как проходит день» по материалам Олега (vetersailing.com/trips/lipari), 18.12.2026 */
+.life .day{margin-top:40px;border-top:2px solid var(--yellow)}
+.life .day div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.life .day b{font-family:'Rubik';font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.3px;color:var(--navy)}
+.life .day span{font-size:19px;line-height:1.55}
+.life .facts{margin-top:0;border-top:0}
+@media (max-width:600px){
+ .life .day{margin-top:28px}
+ .life .day div{grid-template-columns:1fr;gap:6px;padding:16px 0}
+ .life .day b{font-size:18px}
+ .life .day span{font-size:17px}
+}
+
+/* 7 HOSTS · фото Олега с vetersailing.com (222 px) */
+.hphoto{position:relative;overflow:hidden}
+.hphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.htext p+p{margin-top:16px}
+@media (max-width:600px){ .hphoto img{object-position:50% 50%} }
+
+.gsl{overflow:hidden;padding:0 0 0 calc((100vw - 1200px)/2)}
+.gtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-right:120px}
+.gtrack::-webkit-scrollbar{display:none}
+.gs{flex:0 0 590px;aspect-ratio:3/2;border-radius:12px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;background:#e7e1d6}
+.gs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gs:hover img{transform:scale(1.03)}
+.gnav{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:34px}
+.garr{width:52px;height:52px;border-radius:50%;border:0;background:#17384D;color:#F5EFE4;font:400 30px/1 Jost;cursor:pointer;padding-bottom:4px}.garr:hover{background:#FFD23F;color:#17384D}
+.gdots{display:flex;gap:8px}.gdots i{width:8px;height:8px;border-radius:50%;background:#17384D33;cursor:pointer}.gdots i.on{background:#17384D;width:22px;border-radius:4px}
+.gcount{font:500 14px Jost;letter-spacing:2px;color:#17384D;min-width:64px;text-align:center}
+.glb{position:fixed;inset:0;background:rgba(10,25,35,.94);display:none;align-items:center;justify-content:center;z-index:999}.glb.on{display:flex}
+.glb img{max-width:88vw;max-height:86vh;border-radius:12px}
+.glb button{position:absolute;background:none;border:0;color:#F5EFE4;font:300 48px Jost;cursor:pointer}.glx{top:18px;right:28px}.glp{left:24px}.gln{right:24px}
+@media (max-width:600px){.gsl{padding-left:20px}.gtrack{gap:10px;padding-right:60px}.gs{flex-basis:calc(100vw - 70px);aspect-ratio:4/3;border-radius:10px}.gnav{gap:12px;margin-top:22px}.garr{width:40px;height:40px;font-size:24px}.gdots{gap:5px}.gdots i{width:6px;height:6px}.gdots i.on{width:16px}.gcount{font-size:12px;min-width:52px}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="sq-desk" clipPathUnits="userSpaceOnUse"><path d="M 1280.8 0 c 6.72 0 10.08 0 12.65 1.31 a 12 12 0 0 1 5.24 5.24 c 1.31 2.57 1.31 5.93 1.31 12.65 L 1300 740.8 c 0 6.72 0 10.08 -1.31 12.65 a 12 12 0 0 1 -5.24 5.24 c -2.57 1.31 -5.93 1.31 -12.65 1.31 L 19.2 760 c -6.72 0 -10.08 0 -12.65 -1.31 a 12 12 0 0 1 -5.24 -5.24 c -1.31 -2.57 -1.31 -5.93 -1.31 -12.65 L 0 19.2 c 0 -6.72 0 -10.08 1.31 -12.65 a 12 12 0 0 1 5.24 -5.24 c 2.57 -1.31 5.93 -1.31 12.65 -1.31 Z"/></clipPath><clipPath id="sq-mob" clipPathUnits="userSpaceOnUse"><path d="M 294.0 0 c 5.6 0 8.4 0 10.54 1.09 a 10 10 0 0 1 4.37 4.37 c 1.09 2.14 1.09 4.94 1.09 10.54 L 310 864.0 c 0 5.6 0 8.4 -1.09 10.54 a 10 10 0 0 1 -4.37 4.37 c -2.14 1.09 -4.94 1.09 -10.54 1.09 L 16.0 880 c -5.6 0 -8.4 0 -10.54 -1.09 a 10 10 0 0 1 -4.37 -4.37 c -1.09 -2.14 -1.09 -4.94 -1.09 -10.54 L 0 16.0 c 0 -5.6 0 -8.4 1.09 -10.54 a 10 10 0 0 1 4.37 -4.37 c 2.14 -1.09 4.94 -1.09 10.54 -1.09 Z"/></clipPath><clipPath id="sq-dip-d" clipPathUnits="userSpaceOnUse"><path d="M 1280.8 0 c 6.72 0 10.08 0 12.65 1.31 a 12.0 12.0 0 0 1 5.24 5.24 c 1.31 2.57 1.31 5.93 1.31 12.65 L 1300.0 720.8 c 0 6.72 0 10.08 -1.31 12.65 a 12.0 12.0 0 0 1 -5.24 5.24 c -2.57 1.31 -5.93 1.31 -12.65 1.31 L 19.2 740.0 c -6.72 0 -10.08 0 -12.65 -1.31 a 12.0 12.0 0 0 1 -5.24 -5.24 c -1.31 -2.57 -1.31 -5.93 -1.31 -12.65 L 0 19.2 c 0 -6.72 0 -10.08 1.31 -12.65 a 12.0 12.0 0 0 1 5.24 -5.24 c 2.57 -1.31 5.93 -1.31 12.65 -1.31 Z"/></clipPath><clipPath id="sq-dip-m" clipPathUnits="userSpaceOnUse"><path d="M 342.0 0 c 5.6 0 8.4 0 10.54 1.09 a 10.0 10.0 0 0 1 4.37 4.37 c 1.09 2.14 1.09 4.94 1.09 10.54 L 358.0 584.0 c 0 5.6 0 8.4 -1.09 10.54 a 10.0 10.0 0 0 1 -4.37 4.37 c -2.14 1.09 -4.94 1.09 -10.54 1.09 L 16.0 600.0 c -5.6 0 -8.4 0 -10.54 -1.09 a 10.0 10.0 0 0 1 -4.37 -4.37 c -1.09 -2.14 -1.09 -4.94 -1.09 -10.54 L 0 16.0 c 0 -5.6 0 -8.4 1.09 -10.54 a 10.0 10.0 0 0 1 4.37 -4.37 c 2.14 -1.09 4.94 -1.09 10.54 -1.09 Z"/></clipPath></defs></svg>
+<!-- 1 HERO · Zero Block (утвержден) -->
+<section class="hero" id="top"><span class="tag">1 · Zero Block (утвержден)</span>
+ <iframe class="desk" src="hero/hero-L-D.html" scrolling="no"></iframe>
+ <iframe class="mob" src="hero/hero-N-mobile.html" scrolling="no"></iframe>
+ <div class="wl">ГЕРОИ<br>VS<br>СИРЕНЫ<small>ЛИПАРСКИЕ ОСТРОВА · СИЦИЛИЯ · 19–26 JUNE 2027</small></div>
+</section>
+
+<!-- 2 IDEA · AB103 -->
+<section class="idea center" id="idea"><span class="tag">2 · AB103</span>
+ <div class="wrap">
+  <div class="eyebrow">Что это</div>
+  <h2>Неделя на яхтах<br>среди вулканов</h2>
+  <div class="lead"><p>Ребята, привет. 19-26 июня 2027 мы идем флотилией по Липарским островам у Сицилии.</p>
+  <p>Эти острова мы выбрали недаром. Здесь проплывал Одиссей, когда возвращался домой мимо острова ветров и сирен.</p>
+  <p>Герои и сирены этой истории теперь мы с вами, мальчишки и девчонки под парусом на семи лодках. А на закате будут два живых концерта.</p>
+  <p>Кристофер Нолан снимал здесь куски своей «Одиссеи». Если вы смотрели фильм «Одиссея», вы уже видели эти острова. А то, что осталось за кадром, мы с вами и проживем.</p></div>
+  <div class="down"></div>
+ </div>
+</section>
+
+<!-- 3 WHY · SV402 -->
+<section class="why" id="why"><span class="tag">3 · SV402</span>
+ <div class="wrap">
+  <div class="head center"><div class="eyebrow">Липарские острова</div><h2>Почему сюда<br>и почему в июне</h2></div>
+  <div class="cards">
+   <div class="card"><div class="im"><img src="img/why-volcano.jpg"></div><h3>Живые вулканы</h3><p>Два острова из семи дымят прямо сейчас. Стромболи видно с яхты даже ночью.</p></div>
+   <div class="card"><div class="im"><img src="img/why-sea.jpg" style="object-position:center 70%"></div><h3>Вода уже теплая</h3><p>В июне море прогрето, а августовской толпы еще нет.</p></div>
+   <div class="card"><div class="im"><img src="img/why-bay.jpg"></div><h3>Бухты для своих</h3><p>Встаем на якорь, прыгаем с борта и плаваем, сколько хочется.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 ROUTE · Zero Block (нить) -->
+<section class="route" id="route"><span class="tag">4 · Zero Block: маршрут-нить</span>
+ <div class="wrap">
+  <div class="head center"><div class="eyebrow">Маршрут</div><h2>Остров за островом</h2>
+   <div class="lead">Собираемся 18 июня в Милаццо. 19-го принимаем лодки в Порторозе, а утром <span style="white-space:nowrap">20-го</span> выходим в море.</div></div>
+  <div class="stops" id="stops">
+   <div class="stop"><div class="ph-img"><img src="img/r-start-boats.jpg" style="object-position:center"></div>
+    <div class="txt"><span class="chip fix">Старт <b>·</b> 19 июня</span><h3>Милаццо и Портороза</h3><p>18 июня собираемся в Милаццо. 19-го переезжаем в марину Портороза, принимаем лодки и знакомимся с яхтами и экипажами. Там же проходим инструктаж, а вечером первый ужин всей флотилией.</p><div class="minis"><figure class="miss"><span>нужно фото<br>марины Портороза</span></figure><figure><img src="img/m-sunset.jpg" alt="" style="object-position:center"></figure></div></div></div>
+   <div class="stop r"><div class="ph-img"><img src="img/r-vulcano.jpg" style="object-position:center 30%"></div>
+    <div class="txt"><span class="chip fix">День 2 <b>·</b> 20 июня <b>·</b> Вулькано</span><h3>Здесь пахнет серой</h3><p>Так себе, конечно, рекламка. Зато тут черные пляжи и серные грязевые ванны, а горячие источники бьют прямо в море. Поднимаемся на Гран-Кратер, а в Гротта ди Кавалло заходим с воды.</p><div class="minis"><figure><img src="img/m-crater.jpg" alt="" style="object-position:center"></figure><figure><img src="img/m-vulcano-slope.jpg" alt="" style="object-position:center"></figure><figure class="miss"><span>нужно фото<br>грязевых ванн</span></figure></div></div></div>
+   <div class="stop"><div class="ph-img"><img src="img/r-lipari.jpg" style="object-position:center"></div>
+    <div class="txt"><span class="chip">День 3 <b>·</b> 21 июня <b>·</b> Липари</span><h3>Блуждающие скалы и мопеды</h3><p>Липари самый большой остров архипелага. С воды смотрим «Блуждающие скалы», а у города встаем на понтонах. Потом гуляем по старому городу, где крепость и рынок, берем мопеды и объезжаем остров по кругу.</p><div class="minis"><figure><img src="img/m-lipari-stacks.jpg" alt="" style="object-position:center"></figure><figure><img src="img/m-lipari-cliff.jpg" alt="" style="object-position:center"></figure><figure class="miss"><span>нужно фото<br>мопедов</span></figure></div></div></div>
+   <div class="strom-r b1 b1v2"><i class="idot"></i><div class="bg"><img src="img/03-sciara-del-fuoco-lava-to-sea.jpg" alt="Стромболи: лава стекает по склону в море"></div><div class="in"><span class="chip fix">День 4 <b>·</b> 22 июня <b>·</b> Стромболи</span><h3>Вулкан,<br>который не<br>спит</h3><p>Поднимемся с гидом на действующий вулкан и посмотрим на извержение. Только не переживайте, что мы все умрём: будем наблюдать с безопасного расстояния, и всё будет нормально. А обратно по горной тропе с фонариками, словно китайский дракон, летящий по склону, спустимся в деревню и поужинаем местной островной пиццей.</p></div></div>
+   <div class="stop"><div class="ph-img"><img src="img/r-panarea.jpg" style="object-position:center"></div>
+    <div class="txt"><span class="chip">День 5 <b>·</b> 23 июня <b>·</b> Панарея</span><h3>Бирюзовые бухты и Базилуццо</h3><p>Самый маленький и самый модный остров архипелага. Купаемся в бухте Кала-Юнко, а днем подходим к скале Базилуццо. Вечером гуляем по белым улочкам.</p><div class="minis"><figure><img src="img/m-swim.jpg" alt="" style="object-position:center"></figure><figure><img src="img/m-swim2.jpg" alt="" style="object-position:center"></figure><figure class="miss"><span>нужно фото<br>Базилуццо</span></figure></div></div></div>
+   <div class="stop r"><div class="ph-img"><img src="img/r-salina.jpg" style="object-position:30% center"></div>
+    <div class="txt"><span class="chip">День 6 <b>·</b> 24 июня <b>·</b> Салина</span><h3>Зеленый остров-сад</h3><p>Зеленый остров каперсов и мальвазии. Едем на био-винодельню на дегустацию. Вечером встречаем закат на стоянке.</p><div class="minis"><figure><img src="img/m-wine.jpg" alt="" style="object-position:center"></figure><figure><img src="img/m-food.jpg" alt="" style="object-position:center"></figure><figure><img src="img/m-sunset2.jpg" alt="" style="object-position:center"></figure></div></div></div>
+   <div class="stop"><div class="ph-img"><img src="img/r-start-boats.jpg" style="object-position:center"></div>
+    <div class="txt"><span class="chip fix">Возврат <b>·</b> 25-26 июня</span><h3>Обратно в марину</h3><p>В пятницу к вечеру возвращаемся в Порторозу на финальный вечер вместе. В субботу утром сдаем яхты в марине.</p><div class="minis"><figure><img src="img/m-sunset.jpg" alt="" style="object-position:center"></figure><figure class="miss"><span>нужно фото<br>марины Портороза</span></figure></div></div></div>
+   <div class="aeolus"><div class="aeolus-in"><span class="chip">Про ветер</span><p>Острова названы в честь Эола, бога ветра. Если подует не туда, капитан может немного поменять порядок островов.</p></div></div>
+  </div>
+ </div>
+</section>
+
+
+<!-- 4b MUSIC · вариант 1 -->
+<section class="music" id="music"><span class="tag">4b · Zero Block / T123 + T396</span>
+ <div class="head">
+  <div class="eyebrow">Музыка на борту</div>
+  <h2>На расстоянии <br>вытянутой руки</h2>
+ </div>
+ <div class="dip">
+  <div class="half l"><picture><source media="(max-width:600px)" srcset="img/music-sasha-mobile.jpg"><img src="img/music-sasha-desktop.jpg" alt="Саша Гагарин"></picture></div>
+  <div class="half r"><picture><source media="(max-width:600px)" srcset="img/music-katya-mobile.jpg"><img src="img/music-katya-desktop.jpg" alt="Катя Павлова"></picture></div>
+  <div class="shade"></div>
+  <div class="pill ml">Саша Гагарин · Сансара</div>
+  <div class="pill mr">Катя Павлова · Обе две</div>
+ </div>
+ <div class="stories">
+  <div class="story"><h3>Два тихих концерта на закате</h3><p>Поднимаемся на вершину горы и провожаем солнце под живую музыку. Один концерт играет Саша Гагарин из группы «Сансара», другой Катя Павлова из группы «Обе две». Без сцены и киловатт звука, на расстоянии вытянутой руки.</p></div>
+  <div class="story"><h3>Утром вместо йоги</h3><p>Пока бухта ещё спит, собираемся на тихой палубе. Слушаем ритм и прислушиваемся к тому, что чувствуем внутри. В такой тишине музыка рождается легко.</p></div>
+ </div>
+</section>
+
+<!-- 5 CTA · BF303 -->
+<section class="cta" id="cta1"><span class="tag">5 · BF303</span>
+ <div class="bg"><img src="img/cta-sunset.jpg"></div>
+ <div class="in"><div class="eyebrow">19-26 июня 2027</div><h2>Хотите <span class="mbr"></span>с нами</h2>
+  <div class="lead">Напишите в Direct или Telegram. Расскажу про места и отвечу на все вопросы.</div>
+  <div class="btns"><a class="btn y">Написать в Direct</a><a class="btn o">Написать в Telegram</a></div></div>
+</section>
+
+<!-- 6 LIFE · AB603 -->
+<section class="life" id="life"><span class="tag">6 · AB603</span>
+ <div class="im"><img src="img/life.jpg"></div>
+ <div class="txt"><div class="eyebrow">Жизнь на борту</div><h2>Живем<br>на яхте</h2>
+  <div class="lead">Неделю дом у нас на воде. Вот как проходит день на борту.</div>
+  <div class="day">
+   <div><b>Утро</b><span>Завтрак на лодке, который готовим сами, и план на день с капитанами.</span></div>
+   <div><b>День</b><span>Выходим в море, ставим и убираем паруса, купаемся. Обедаем на якоре и идем к следующей стоянке.</span></div>
+   <div><b>Вечер</b><span>Швартовка и время для себя, потом прогулка по городку и ужин на берегу.</span></div>
+  </div>
+  <div class="facts"><div><span>Флотилия из 7 лодок: 6 парусных яхт и 1 катамаран, на каждой капитан</span></div>
+   <div><span>Каюты <span class="ph">[формат кают]</span></span></div>
+   <div><span>Опыт яхтинга не нужен. Капитаны всему научат</span></div></div>
+ </div>
+</section>
+
+<!-- 6b FLEET · Zero Block / T123 -->
+<section class="fleet" id="fleet"><span class="tag">6b · Zero Block / T123</span>
+ <div class="head">
+  <div class="eyebrow">Флотилия</div>
+  <h2>Наш флот</h2>
+  <p class="intro">В нашей флотилии семь лодок: шесть парусных яхт и один катамаран. На каждой лодке свой капитан, так что опыт яхтинга не нужен.</p>
+ </div>
+ <div class="fgrid">
+  <article class="fcard fsq">
+   <div class="im"><img src="img/fleet-dufour-470.jpg" alt="Dufour 470" style="object-position:50% 55%"><span class="cnt">3 яхты</span></div>
+   <div class="body">
+    <div class="top"><h3>Dufour 470</h3><span class="type">Парусная яхта</span></div>
+    <div class="boats">
+     <div><span class="nm">«Valchiria»</span><span class="yr">2022</span><span class="st">8 мест</span></div>
+     <div><span class="nm">«Iside»</span><span class="yr">2023</span><span class="st">8 мест</span></div>
+     <div><span class="nm">«Chuck»</span><span class="yr">2024</span><span class="st">7 мест</span></div>
+    </div>
+   </div>
+  </article>
+  <article class="fcard fsq">
+   <div class="im"><img src="img/fleet-dufour-460.jpg" alt="Dufour 460" style="object-position:50% 50%"><span class="cnt">2 яхты</span></div>
+   <div class="body">
+    <div class="top"><h3>Dufour 460</h3><span class="type">Парусная яхта</span></div>
+    <div class="boats">
+     <div><span class="nm">«Summer Planet»</span><span class="yr">2019</span><span class="st">8 мест</span></div>
+     <div><span class="nm">«Mania Planet»</span><span class="yr">2021</span><span class="st">8 мест</span></div>
+    </div>
+   </div>
+  </article>
+  <article class="fcard fsq">
+   <div class="im"><img src="img/fleet-oceanis-46-1.jpg" alt="Oceanis 46.1" style="object-position:50% 50%"><span class="cnt">1 яхта</span></div>
+   <div class="body">
+    <div class="top"><h3>Oceanis 46.1</h3><span class="type">Парусная яхта</span></div>
+    <div class="boats">
+     <div><span class="nm">«Senza Ostacoli»</span><span class="yr">2020</span><span class="st">9 мест</span></div>
+    </div>
+   </div>
+  </article>
+  <article class="fcard fsq">
+   <div class="im"><img src="img/fleet-nautitech-46-fly.jpg" alt="Катамаран Nautitech 46 Fly" style="object-position:50% 50%"><span class="cnt">1 катамаран</span></div>
+   <div class="body">
+    <div class="top"><h3>Nautitech 46 Fly</h3><span class="type">Катамаран</span></div>
+    <div class="boats">
+     <div><span class="nm">«Harmony Planet»</span><span class="yr">2021</span><span class="st">10 мест</span></div>
+    </div>
+   </div>
+  </article>
+ </div>
+ <p class="fnote">На фото модели лодок. Фото наших яхт поставим перед публикацией.</p>
+</section>
+
+<!-- 7 HOSTS · Zero Block / T123 -->
+<section class="hosts hosts2" id="hosts"><span class="tag">7 · Zero Block / T123</span>
+ <div class="hcard fsq">
+  <div class="hphoto"><picture><source media="(max-width:600px)" srcset="img/oleg-igoshev-mobile.jpg"><img src="img/oleg-igoshev.jpg" alt="Олег Игошев"></picture></div>
+  <div class="htext">
+   <div class="eyebrow">Кто ведет</div>
+   <h2>Олег Игошев <br>и его команда <br>шкиперов</h2>
+   <p class="lead1">Олег Игошев капитан и основатель VETER Sailing, под парусом с 2012 года. Он призёр международных регат Göcek Race Week и Marmaris Race Week, Kornati Cup, Rodos Cup. Олег один из создателей фестиваля АлоэМоре, а на Липары ходит каждый год.</p>
+   <p>На каждой из семи лодок идет профессиональный шкипер-инструктор из его команды. Можно отдыхать или встать к штурвалу и учиться ставить паруса, даже если это ваш первый выход в море.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 GALLERY · GL12 -->
+<section class="gallery" id="gallery"><span class="tag">8 · GL07 / GL21</span>
+ <div class="wrap"><div class="head center"><div class="eyebrow">Наши кадры</div><h2>Так это выглядит</h2></div></div>
+ <div class="gsl">
+  <div class="gtrack" id="gtrack">
+   <div class="gs" data-i="0"><img src="img/g1.jpg" alt="Закат под парусом" loading="lazy"></div>
+   <div class="gs" data-i="1"><img src="img/g2.jpg" alt="Яхты у вулкана" loading="lazy"></div>
+   <div class="gs" data-i="2"><img src="img/life.jpg" alt="Нос яхты у скал" loading="lazy"></div>
+   <div class="gs" data-i="3"><img src="img/m-boats.jpg" alt="Стоянка в бухте" loading="lazy"></div>
+   <div class="gs" data-i="4"><img src="img/m-swim.jpg" alt="Купание с яхты" loading="lazy"></div>
+   <div class="gs" data-i="5"><img src="img/m-lipari-stacks.jpg" alt="Скалы Липари" loading="lazy"></div>
+   <div class="gs" data-i="6"><img src="img/g6.jpg" alt="Гавань и деревня" loading="lazy"></div>
+   <div class="gs" data-i="7"><img src="img/m-crater.jpg" alt="Кратер Вулькано" loading="lazy"></div>
+   <div class="gs" data-i="8"><img src="img/m-food.jpg" alt="Общий ужин" loading="lazy"></div>
+   <div class="gs" data-i="9"><img src="img/g5.jpg" alt="Мальвазия на закате" loading="lazy"></div>
+   <div class="gs" data-i="10"><img src="img/m-vulcano-slope.jpg" alt="Склон Стромболи" loading="lazy"></div>
+   <div class="gs" data-i="11"><img src="img/cta-sunset.jpg" alt="Закат с борта" loading="lazy"></div>
+  </div>
+ </div>
+ <div class="gnav"><button class="garr" id="gprev" aria-label="Назад">&#8249;</button><div class="gdots" id="gdots"></div><span class="gcount" id="gcount">01 / 12</span><button class="garr" id="gnext" aria-label="Вперед">&#8250;</button></div>
+ <div class="glb" id="glb"><button class="glx" id="glx">&times;</button><button class="glp" id="glp">&#8249;</button><img id="glimg" alt=""><button class="gln" id="gln">&#8250;</button></div>
+</section>
+
+<!-- 9 PRICE v2 · PL310 + FR207 / Zero Block -->
+<section class="price price2" id="price"><span class="tag">9 · PL310 + FR207 / Zero Block</span>
+ <div class="head">
+  <div class="eyebrow">Стоимость</div>
+  <h2>Сколько стоит</h2>
+ </div>
+ <div class="pband fsq">
+  <div class="big">€ 1 550</div>
+  <div class="sub">за место в двухместной каюте · 19-26 июня 2027</div>
+  <div class="book">Бронь места 500 €</div>
+ </div>
+ <div class="cols">
+  <div class="col fsq">
+   <h3>Что входит</h3>
+   <ul>
+    <li>7 дней и 7 ночей на яхте: место в двухместной каюте, белье и полотенца</li>
+    <li>Профессиональный шкипер-инструктор на вашей лодке</li>
+    <li>Уборка яхты и стоянки в маринах</li>
+    <li>Два общих ужина и трансфер</li>
+    <li>Два живых концерта на закате и утренние музыкальные встречи</li>
+    <li>Сувениры от нас и вся программа маршрута</li>
+   </ul>
+  </div>
+  <div class="col no fsq">
+   <h3>Что не входит</h3>
+   <ul>
+    <li>Авиабилеты до Сицилии</li>
+    <li>Возвратный страховой депозит за яхту: 500 €</li>
+    <li>Еда и напитки на яхте в течение дня</li>
+    <li>Остальные ужины по маршруту и личные расходы</li>
+    <li>Виза и страховка с опцией «яхтенный спорт»</li>
+   </ul>
+  </div>
+ </div>
+ <div class="terms">Условия брони и возврата <span class="ph">[условия брони]</span>.</div>
+</section>
+
+<!-- 10 FAQ · FQ101 -->
+<section class="faq" id="faq"><span class="tag">10 · FQ101</span>
+ <div class="wrap grid">
+  <div><div class="eyebrow">FAQ</div><h2>Вопросы</h2></div>
+  <div class="qa">
+   <div class="q open"><h3>Нужен ли опыт яхтинга</h3><p>Нет. На каждой яхте капитан, он все покажет.</p></div>
+   <div class="q"><h3>Меня укачает</h3><p>В июне море обычно спокойное. Возьмите таблетки от укачивания на всякий случай.</p></div>
+   <div class="q"><h3>Можно поехать одному</h3><p>Да. Место в каюте подберем при записи <span class="ph">[уточнить]</span>.</p></div>
+   <div class="q"><h3>Как добраться до марины Портороза</h3><p>Ближайшие аэропорты Катания (164 км) и Палермо (208 км). Оттуда организуем общий трансфер.</p></div>
+   <div class="q"><h3>Точно будет Стромболи</h3><p>Да, это финал маршрута. Если ветер против, поменяем порядок других островов.</p></div>
+   <div class="q"><h3>Что взять с собой</h3><p>Загранпаспорт и визу, страховку с опцией «яхтенный спорт». Возьмите две пары обуви: на светлой подошве для яхты и для берега. Еще пригодятся солнечные очки и головной убор, крем SPF 50. Яхтенные перчатки по желанию.</p></div>
+   <div class="q"><h3>Сколько нас будет</h3><p><span class="ph">[кол-во человек]</span>. Точное число мест скажем в переписке.</p></div>
+   <div class="q"><h3>Как забронировать</h3><p>Пишите в Direct или Telegram. Внесите бронь, и место ваше.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 FINAL · CR35 -->
+<section class="final" id="write"><span class="tag">11 · CR35 (таймер)</span>
+ <div class="bg"><img src="img/final.jpg"></div>
+ <div class="in"><h2>До отхода<br>осталось</h2>
+  <div class="timer"><div>185<small>дней</small></div><div>08<small>часов</small></div><div>24<small>минут</small></div><div>00<small>секунд</small></div></div>
+  <div class="date">19-26 июня 2027 · Липарские острова · Сицилия</div>
+  <div class="btns"><a class="btn y" href="https://t.me/TELEGRAM_HANDLE?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%BD%D0%B0%20%D0%AD%D0%BE%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B5%2019%E2%80%9326%20%D0%B8%D1%8E%D0%BD%D1%8F">Забронировать в Telegram</a><a class="btn o">Написать в Direct</a></div></div>
+</section>
+
+<!-- 12 FOOTER · FT204 -->
+<footer><span class="tag">12 · FT204</span>
+ <div class="wrap"><img src="img/logo-D-light.svg" alt="veter sailing team">
+  <div class="c">© 2027 veter sailing team<br><span class="ph" style="color:var(--navy)">[юр. строка]</span></div>
+  <div class="soc"><span>IG</span><span>TG</span></div></div>
+</footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+if(params.has('wire'))document.body.classList.add('wire');
+function drawThread(){
+ const route=document.getElementById('route'),stops=document.getElementById('stops');
+ const mob=innerWidth<600, wire=document.body.classList.contains('wire');
+ const sr=stops.getBoundingClientRect(), rr=route.getBoundingClientRect();
+ const ox=sr.left+scrollX, oy=sr.top+scrollY;
+ const nodes=[];
+ const head=route.querySelector('.head').getBoundingClientRect();
+ const cx= mob ? 12 : sr.width/2;
+ const startY = mob ? (head.bottom+scrollY-oy)+10 : (head.bottom+scrollY-oy)+20;
+ nodes.push({x:cx,y:startY,start:true});
+ document.querySelectorAll('#stops .stop,#stops .final-stop,#stops .strom-b,#stops .strom-c,#stops .strom-r').forEach(s=>{
+  const c=s.querySelector('.chip').getBoundingClientRect();
+  const br=s.getBoundingClientRect();
+  if(s.classList.contains('strom-b')||s.classList.contains('strom-c')){nodes.push({x:cx,y:br.top+scrollY-oy,gap:true});nodes.push({x:cx,y:br.bottom+scrollY-oy,gapEnd:true});return;}
+  if(s.classList.contains('b1v2')){const dot=s.querySelector('.idot').getBoundingClientRect();const dx=dot.left+dot.width/2-ox;nodes.push({x:dx,y:br.top+scrollY-oy,aimIn:true});nodes.push({x:dx,y:br.bottom+scrollY-oy,aimOut:true});return;}
+  if(s.classList.contains('strom-r')){const bg=s.querySelector('.bg').getBoundingClientRect();const top=br.top-50;nodes.push({x:cx,y:top+scrollY-oy,fin:true,fix:true,gapTo:(s.classList.contains('b3')?s.querySelector('.bot-txt').getBoundingClientRect().bottom:br.bottom)+scrollY-oy+50});return;}
+  if(s.classList.contains('strom-a')&&!mob){const fp=s.querySelector('.ph-img').getBoundingClientRect();nodes.push({x:cx,y:fp.top+scrollY-oy-50,fin:true,fix:true,gapTo:br.bottom+scrollY-oy+50});return;}
+  nodes.push({x:cx,y:c.top+scrollY-oy+c.height/2,fin:s.classList.contains('final-stop'),fix:!!s.querySelector('.chip.fix')});
+ });
+ const last=nodes[nodes.length-1];
+ const cta=document.getElementById('cta1').getBoundingClientRect();
+ const endY=cta.top+scrollY-oy+ (mob?120:150);
+ const amp= mob?9:70;
+ let d='';let pen=false;
+ for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i];
+  if(b.aimIn){const dy=b.y-a.y;if(mob){const y0=b.y-80;d+=' M'+a.x+' '+a.y+' L'+a.x+' '+y0+' C'+a.x+' '+(y0+(b.y-y0)*.62)+' '+b.x+' '+(b.y-(b.y-y0)*.55)+' '+b.x+' '+b.y;}else{d+=' M'+a.x+' '+a.y+' C'+a.x+' '+(a.y+dy*.55)+' '+b.x+' '+(b.y-dy*.42)+' '+b.x+' '+b.y;}pen=false;continue;}
+  if(a.aimOut){const dy=b.y-a.y;if(mob){d+=' M'+a.x+' '+a.y+' C'+a.x+' '+(a.y+dy*.45)+' '+b.x+' '+(b.y-dy*.5)+' '+b.x+' '+b.y;}else{const ym=a.y+86;d+=' M'+a.x+' '+a.y+' C'+a.x+' '+(a.y+62)+' '+(b.x-250)+' '+ym+' '+(b.x-110)+' '+ym+' C'+(b.x-30)+' '+ym+' '+b.x+' '+(ym+30)+' '+b.x+' '+b.y;}pen=true;continue;}
+  if(a.aimIn||b.aimOut&&a.aimIn){pen=false;continue;}
+  if(a.gap||b.gapEnd||a.gapTo){pen=false;continue;}
+  const s=(i%2?1:-1)*amp;const dy=b.y-a.y;
+  if(!pen){d+=' M'+a.x+' '+a.y;}
+  d+=' C'+(a.x+s)+' '+(a.y+dy*.33)+' '+(b.x+s)+' '+(b.y-dy*.33)+' '+b.x+' '+b.y;pen=true;}
+ if(nodes.some(n=>n.gapTo)){ nodes.forEach((n,i)=>{ if(n.gapTo){ const b=nodes[i+1]; const dy=b.y-n.gapTo; const sg=-amp; d+=' M'+n.x+' '+n.gapTo+' C'+(n.x+sg)+' '+(n.gapTo+dy*.33)+' '+(b.x+sg)+' '+(b.y-dy*.33)+' '+b.x+' '+b.y; } }); }
+ const svgH=endY+40;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','thread');
+ svg.setAttribute('width',sr.width);svg.setAttribute('height',svgH);svg.style.left='0';svg.style.top='0';
+ const navy=wire?'#777':'#17384D', yel=wire?'#bbb':'#FFD23F';
+ let inner='<path d="'+d+'" fill="none" stroke="'+navy+'" stroke-width="'+(mob?3:4)+'" stroke-linecap="round" stroke-dasharray="0.1 '+(mob?9:13)+'" opacity=".9"/>';
+ // tail: from last node through the photo gap into CTA (white over photo)
+ const tail='M'+last.x+' '+(last.y)+' L'+last.x+' '+endY;
+ const sec=document.getElementById('cta1').getBoundingClientRect(); const ctaTop=sec.top+scrollY-oy;
+ const routeBottom=rr.bottom+scrollY-oy;
+ inner+='<path d="M'+last.x+' '+last.y+' L'+last.x+' '+(routeBottom-(mob?28:40))+'" fill="none" stroke="'+navy+'" stroke-width="'+(mob?3:4)+'" stroke-linecap="round" stroke-dasharray="0.1 13" opacity=".9"/>';
+ nodes.forEach((n,i)=>{ if(n.gap||n.gapEnd||n.nodot||n.aimIn||n.aimOut)return; if(n.start){inner+='<circle cx="'+n.x+'" cy="'+n.y+'" r="4" fill="'+navy+'"/>';return;}
+  const r=n.fin?(mob?11:16):(mob?7:10);
+  if(n.fin) inner+='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(r+12)+'" fill="'+yel+'" opacity=".35"/>';
+  inner+='<circle cx="'+n.x+'" cy="'+n.y+'" r="'+r+'" fill="'+(n.fix?yel:'#fff')+'" stroke="'+navy+'" stroke-width="2.5"/>';
+ });
+ svg.innerHTML=inner; stops.appendChild(svg);
+ // the svg extends past the route section into the CTA: allow overflow
+ route.style.overflow='visible'; route.style.zIndex=3; document.getElementById('cta1').style.zIndex=1;
+ svg.style.zIndex=5;
+}
+window.addEventListener('load',()=>setTimeout(()=>{try{drawThread()}catch(e){document.title='ERR '+e.message}},300));
+</script>
+<script>
+(function(){function place(){const s=document.querySelector('.b1v2');if(!s)return;const mob=innerWidth<600;const chip=s.querySelector('.chip').getBoundingClientRect();const cr=s.getBoundingClientRect();const dot=s.querySelector('.idot');const size=mob?19:25;dot.style.width=size+'px';dot.style.height=size+'px';const cx=chip.left+chip.width/2-cr.left;dot.style.left=(cx-size/2)+'px';dot.style.top=((chip.top-cr.top)-(mob?58:66)-size/2)+'px';}
+window.addEventListener('load',()=>setTimeout(place,100));window.addEventListener('resize',()=>setTimeout(place,50));})();
+</script>
+
+<script>
+/* fleet + price v2: Apple-style continuous corners, 12px desktop / 10px mobile. clipPath ids sq-fp-N are unique */
+(function(){
+function squircle(w,h,r,s){s=s||0.6;let p=Math.min((1+s)*r,w/2,h/2);s=p/r-1;const arc=Math.PI/2*(1-s);const am=Math.sin(arc/2)*r*Math.SQRT2;const al=(Math.PI/2-arc)/2;const p34=r*Math.tan(al/2);const be=Math.PI/4*s;const c=p34*Math.cos(be);const d=c*Math.tan(be);const b=(p-am-c-d)/3;const a=2*b;const f=v=>Math.round(v*100)/100;
+return 'M '+f(w-p)+' 0 c '+f(a)+' 0 '+f(a+b)+' 0 '+f(a+b+c)+' '+f(d)+' a '+f(r)+' '+f(r)+' 0 0 1 '+f(am)+' '+f(am)+' c '+f(d)+' '+f(c)+' '+f(d)+' '+f(b+c)+' '+f(d)+' '+f(a+b+c)+' L '+f(w)+' '+f(h-p)+' c 0 '+f(a)+' 0 '+f(a+b)+' '+f(-d)+' '+f(a+b+c)+' a '+f(r)+' '+f(r)+' 0 0 1 '+f(-am)+' '+f(am)+' c '+f(-c)+' '+f(d)+' '+f(-(b+c))+' '+f(d)+' '+f(-(a+b+c))+' '+f(d)+' L '+f(p)+' '+f(h)+' c '+f(-a)+' 0 '+f(-(a+b))+' 0 '+f(-(a+b+c))+' '+f(-d)+' a '+f(r)+' '+f(r)+' 0 0 1 '+f(-am)+' '+f(-am)+' c '+f(-d)+' '+f(-c)+' '+f(-d)+' '+f(-(b+c))+' '+f(-d)+' '+f(-(a+b+c))+' L 0 '+f(p)+' c 0 '+f(-a)+' 0 '+f(-(a+b))+' '+f(d)+' '+f(-(a+b+c))+' a '+f(r)+' '+f(r)+' 0 0 1 '+f(am)+' '+f(-am)+' c '+f(c)+' '+f(-d)+' '+f(b+c)+' '+f(-d)+' '+f(a+b+c)+' '+f(-d)+' Z';}
+function applyFSQ(){const defs=document.querySelector('svg defs');if(!defs)return;defs.querySelectorAll('[id^="sq-fp-"]').forEach(x=>x.remove());const r=innerWidth<600?10:12;document.querySelectorAll('.fsq').forEach((el,i)=>{const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const cp=document.createElementNS('http://www.w3.org/2000/svg','clipPath');cp.setAttribute('id','sq-fp-'+i);cp.setAttribute('clipPathUnits','userSpaceOnUse');const pth=document.createElementNS('http://www.w3.org/2000/svg','path');pth.setAttribute('d',squircle(w,h,r));cp.appendChild(pth);defs.appendChild(cp);el.style.clipPath='url(#sq-fp-'+i+')';});}
+window.addEventListener('load',()=>{document.fonts.ready.then(()=>setTimeout(applyFSQ,150));setTimeout(applyFSQ,1200);});
+window.addEventListener('resize',applyFSQ);
+})();
+</script>
+<script>(function(){var t=document.getElementById('gtrack');if(!t)return;var sl=[].slice.call(t.children),n=sl.length,d=document.getElementById('gdots'),c=document.getElementById('gcount'),cur=0;
+sl.forEach(function(_,i){var e=document.createElement('i');e.onclick=function(){go(i)};d.appendChild(e)});
+function pad(x){return(x<10?'0':'')+x}
+function upd(i){cur=i;[].forEach.call(d.children,function(e,k){e.className=k==i?'on':''});c.textContent=pad(i+1)+' / '+pad(n)}
+function go(i){i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft,behavior:'smooth'});upd(i)}
+document.getElementById('gprev').onclick=function(){go(cur-1)};document.getElementById('gnext').onclick=function(){go(cur+1)};
+t.addEventListener('scroll',function(){var best=0,bd=1e9;sl.forEach(function(e,k){var dd=Math.abs(e.offsetLeft-t.offsetLeft-t.scrollLeft);if(dd<bd){bd=dd;best=k}});upd(best)});
+var lb=document.getElementById('glb'),li=document.getElementById('glimg'),lc=0;function show(i){lc=(i+n)%n;li.src=sl[lc].querySelector('img').src;lb.classList.add('on')}
+sl.forEach(function(e,k){e.onclick=function(){show(k)}});document.getElementById('glx').onclick=function(){lb.classList.remove('on')};
+document.getElementById('glp').onclick=function(){show(lc-1)};document.getElementById('gln').onclick=function(){show(lc+1)};
+lb.onclick=function(e){if(e.target===lb)lb.classList.remove('on')};document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='Escape')lb.classList.remove('on');if(e.key=='ArrowLeft')show(lc-1);if(e.key=='ArrowRight')show(lc+1)});upd(0)})();</script>
+<script>
+/* Живой обратный отсчет до 19 июня 2027, 17:00 по Сицилии (CEST) */
+(function(){var end=Date.parse('2027-06-19T17:00:00+02:00'),c=document.querySelectorAll('#write .timer div');
+if(c.length<4)return;function p(n){return(n<10?'0':'')+n}
+function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000)),v=[Math.floor(s/86400),p(Math.floor(s%86400/3600)),p(Math.floor(s%3600/60)),p(s%60)];
+for(var i=0;i<4;i++)c[i].firstChild.nodeValue=v[i]}
+tick();setInterval(tick,1000)})();
+</script>
+</body></html>
